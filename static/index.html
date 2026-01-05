@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant RAG - API Interface</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍕 Restaurant RAG API</h1>
+            <p>FastAPI Interface for Restaurant Knowledge Graph</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="chat">💬 Chat</button>
+            <button class="tab-btn" data-tab="data">📁 Data</button>
+            <button class="tab-btn" data-tab="status">📊 Status</button>
+        </div>
+
+        <!-- Chat Tab -->
+        <div class="tab-content active" id="chat-tab">
+            <div class="section">
+                <h2>Chat with Knowledge Graph</h2>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message system">
+                            <p>👋 Welcome! Ask me anything about the restaurant data.</p>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <select id="searchType" class="search-type-select">
+                            <option value="GRAPH_COMPLETION">Graph Completion</option>
+                            <option value="RAG_COMPLETION">RAG Completion</option>
+                            <option value="CHUNKS">Chunks</option>
+                            <option value="SUMMARIES">Summaries</option>
+                        </select>
+                        <input type="text" id="chatInput" placeholder="Ask a question..." class="chat-input">
+                        <button onclick="sendChat()" class="btn btn-primary">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Tab -->
+        <div class="tab-content" id="data-tab">
+            <div class="section">
+                <h2>Add Data</h2>
+                
+                <div class="data-form">
+                    <h3>Upload Files</h3>
+                    <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt,.md,.csv,.json">
+                    <button onclick="uploadFiles()" class="btn btn-primary">Upload Files</button>
+                </div>
+
+                <div class="data-form">
+                    <h3>Add Text</h3>
+                    <textarea id="textInput" placeholder="Enter text to add..." rows="4"></textarea>
+                    <button onclick="addText()" class="btn btn-primary">Add Text</button>
+                </div>
+
+                <div class="data-form">
+                    <h3>Add URL</h3>
+                    <input type="url" id="urlInput" placeholder="https://example.com">
+                    <button onclick="addUrl()" class="btn btn-primary">Add URL</button>
+                </div>
+
+                <div class="data-form">
+                    <h3>Add Multiple URLs</h3>
+                    <textarea id="urlsInput" placeholder="Enter URLs, one per line..." rows="4"></textarea>
+                    <button onclick="addUrls()" class="btn btn-primary">Add URLs</button>
+                </div>
+
+                <div class="data-actions">
+                    <button onclick="buildGraph()" class="btn btn-success">Build Knowledge Graph</button>
+                    <button onclick="rebuildGraph()" class="btn btn-warning">Rebuild from Registry</button>
+                    <button onclick="refreshDataList()" class="btn btn-info">Refresh Data List</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Registered Data</h2>
+                <div id="dataList" class="data-list">
+                    <p class="loading">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Tab -->
+        <div class="tab-content" id="status-tab">
+            <div class="section">
+                <h2>System Status</h2>
+                <div id="statusInfo" class="status-info">
+                    <p class="loading">Loading...</p>
+                </div>
+                <button onclick="refreshStatus()" class="btn btn-primary">Refresh Status</button>
+            </div>
+
+            <div class="section">
+                <h2>Health Check</h2>
+                <div id="healthInfo" class="health-info">
+                    <p class="loading">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
